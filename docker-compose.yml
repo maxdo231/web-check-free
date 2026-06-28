@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:3000
+      - IPINFO_TOKEN=${IPINFO_TOKEN:-}
+      - ALIYUN_IP_TOKEN=${ALIYUN_IP_TOKEN:-}
+    restart: unless-stopped
